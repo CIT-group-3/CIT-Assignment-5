@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
+import Person from "./Person.jsx";
+
 const QUERY = "spielberg";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
@@ -22,6 +24,10 @@ function App() {
     <>
       <h1>Persons</h1>
       <p>Found {persons.length} persons</p>
+
+      {persons.map((person) => (
+        <Person key={person.id} person={person} />
+      ))}
     </>
   );
 }
