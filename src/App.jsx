@@ -8,6 +8,7 @@ const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
 function App() {
   const [persons, setPersons] = useState([]);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     fetch(
@@ -15,7 +16,7 @@ function App() {
     )
       .then((res) => res.json())
       .then((data) => {
-        console.log(data.results.map((person) => person.name));
+        console.log(data);
         setPersons(data.results);
       });
   }, []);
@@ -25,9 +26,23 @@ function App() {
       <h1>Persons</h1>
       <p>Found {persons.length} persons</p>
 
-      {persons.map((person) => (
-        <Person key={person.id} person={person} />
-      ))}
+      {persons.length > 0 && (
+        <div>
+          <p>
+            Currently showing {index + 1} of {persons.length}
+          </p>
+          <Person person={persons[index]}></Person>
+          <button disabled={index === 0} onClick={() => setIndex(index - 1)}>
+            Previous
+          </button>
+          <button
+            disabled={index === persons.length - 1}
+            onClick={() => setIndex(index + 1)}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </>
   );
 }
