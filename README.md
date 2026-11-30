@@ -14,9 +14,9 @@ The key is read with `import.meta.env.VITE_TMDB_API_KEY`. `.env` is gitignored, 
 
 ## About the project setup
 
-Created with `npm create vite@latest -- --template react` (create-vite 9.4.0), unchanged except for `.env.example` and the env lines in `.gitignore`. Things that differ from older Vite projects:
+Created with `npm create vite@latest -- --template react` (create-vite 9.4.0), unchanged except for `.env.example`, the env lines in `.gitignore`, and the linter:
 
-- Linting is **oxlint**, not ESLint (`.oxlintrc.json`, `npm run lint`).
+- The template now ships **oxlint**; we swapped it for **ESLint** to match what we usually use. `eslint.config.js` is the exact config from create-vite 9.0.7, the last version whose React template used ESLint. Run with `npm run lint`.
 - Vite 8, React 19, `@vitejs/plugin-react` 6.
 
 `main` is protected: work on a branch and open a PR.
@@ -25,7 +25,7 @@ Created with `npm create vite@latest -- --template react` (create-vite 9.4.0), u
 
 ## React + Vite (template notes)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules (replaced with ESLint, see above).
 
 Currently, two official plugins are available:
 
