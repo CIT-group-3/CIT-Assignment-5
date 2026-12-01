@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./App.css";
 
 import Person from "./Person.jsx";
+import KnownForMovie from "./KnownForMovie.jsx";
 
 const QUERY = "spielberg";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -32,6 +33,7 @@ function App() {
             Currently showing {index + 1} of {persons.length}
           </p>
           <Person person={persons[index]}></Person>
+          <KnownForMovie movies={persons[index].known_for} />
           <button disabled={index === 0} onClick={() => setIndex(index - 1)}>
             Previous
           </button>
