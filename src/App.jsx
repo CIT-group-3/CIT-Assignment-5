@@ -3,6 +3,7 @@ import "./App.css";
 
 import Person from "./Person.jsx";
 import KnownForMovie from "./KnownForMovie.jsx";
+import ImagesFor from "./ImagesFor.jsx";
 
 const QUERY = "spielberg";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -34,6 +35,7 @@ function App() {
           </p>
           <Person person={persons[index]}></Person>
           <KnownForMovie movies={persons[index].known_for} />
+          <ImagesFor personId={persons[index].id} />
           <button disabled={index === 0} onClick={() => setIndex(index - 1)}>
             Previous
           </button>
