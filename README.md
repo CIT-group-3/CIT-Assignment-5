@@ -12,6 +12,8 @@ npm run dev
 
 The key is read with `import.meta.env.VITE_TMDB_API_KEY`. `.env` is gitignored, so the key never gets pushed (this repo is public).
 
+Create your own .env with your API key so it looks like .env.example
+
 ## About the project setup
 
 Created with `npm create vite@latest -- --template react` (create-vite 9.4.0), unchanged except for `.env.example`, the env lines in `.gitignore`, and the linter:
